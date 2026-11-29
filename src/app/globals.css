@@ -1,0 +1,292 @@
+/*
+ * No remote font or asset requests: this deployment uses system font stacks so
+ * that loading the app never discloses a user's IP to a third party (DPDP Act
+ * 2023 minimisation). See docs/SECURITY.md, "Third-party requests".
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hairline: rgba(232, 195, 107, 0.18);
+  --hairline-strong: rgba(232, 195, 107, 0.38);
+  --surface: rgba(15, 23, 42, 0.72);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-obsidian text-ash font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(255, 179, 71, 0.16), transparent 42%),
+      radial-gradient(circle at 88% 0%, rgba(80, 82, 190, 0.22), transparent 46%),
+      radial-gradient(circle at 50% 120%, rgba(255, 179, 71, 0.08), transparent 60%),
+      linear-gradient(180deg, #05070f 0%, #0b1120 40%, #0f172a 68%, #05070f 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(255, 179, 71, 0.35);
+    color: #fffdf7;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ffb347;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.015em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05060f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2f52;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .glass {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012)),
+      var(--surface);
+    @apply rounded-3xl border shadow-glass;
+    border-color: var(--hairline);
+    backdrop-filter: blur(18px) saturate(120%);
+    -webkit-backdrop-filter: blur(18px) saturate(120%);
+  }
+
+  .glass-strong {
+    background: linear-gradient(165deg, rgba(30, 41, 59, 0.94), rgba(8, 12, 26, 0.97));
+    @apply rounded-3xl border shadow-glass;
+    border-color: var(--hairline-strong);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+  }
+
+  .hairline {
+    border-color: var(--hairline);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.24em] text-saffron-300;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-ash-dim;
+  }
+
+  .field {
+    @apply w-full rounded-xl border bg-obsidian-900/80 px-3.5 py-2.5 text-[15px] text-ash placeholder:text-ash-faint;
+    border-color: var(--hairline);
+    min-height: 44px;
+  }
+
+  .field:focus {
+    border-color: var(--hairline-strong);
+    outline: 3px solid rgba(255, 179, 71, 0.55);
+    outline-offset: 1px;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition;
+    min-height: 44px;
+    padding: 0.7rem 1.3rem;
+  }
+
+  .btn-primary {
+    @apply btn text-obsidian;
+    background: linear-gradient(135deg, #ffd48a 0%, #ffb347 42%, #e8a12b 100%);
+    box-shadow: 0 10px 30px -14px rgba(255, 179, 71, 0.9);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.06);
+  }
+
+  .btn-primary:disabled {
+    @apply cursor-not-allowed opacity-50;
+    filter: none;
+  }
+
+  .btn-ghost {
+    @apply btn border text-ash;
+    border-color: var(--hairline);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--hairline-strong);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium text-ash-dim transition;
+    min-height: 36px;
+  }
+
+  .btn-quiet:hover {
+    @apply text-ash;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ash-dim;
+    border-color: var(--hairline);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .chip-live {
+    @apply border-verdict-allow/40 text-verdict-allow;
+    background: rgba(126, 240, 192, 0.08);
+  }
+
+  .stat-value {
+    @apply font-display text-2xl text-gold-soft sm:text-3xl;
+  }
+
+  .stat-label {
+    @apply mt-1 text-[11px] uppercase tracking-[0.16em] text-ash-dim;
+  }
+
+  .orb-halo {
+    background: radial-gradient(
+      circle,
+      rgba(255, 179, 71, 0.4) 0%,
+      rgba(255, 179, 71, 0.12) 42%,
+      transparent 68%
+    );
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #fff3d6 0%, #ffc266 38%, #e8c36b 70%, #c99a3c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .step-rail {
+    background: linear-gradient(180deg, rgba(232, 195, 107, 0.5), rgba(232, 195, 107, 0.05));
+  }
+
+  .notice-sheet {
+    background:
+      linear-gradient(180deg, rgba(255, 253, 247, 0.04), rgba(255, 253, 247, 0.015)),
+      rgba(5, 6, 15, 0.55);
+  }
+}
+
+@layer utilities {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   A4 print sheet used by exportPdf.printNotice() for Indic script fidelity.
+   -------------------------------------------------------------------------- */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  body.is-printing {
+    background: #fff !important;
+  }
+
+  body.is-printing > *:not(.print-sheet) {
+    display: none !important;
+  }
+
+  body.is-printing .print-sheet {
+    display: block !important;
+    color: #111;
+    background: #fff;
+    font-family: Georgia, "Noto Serif", "Noto Sans Devanagari", "Noto Sans Malayalam",
+      "Noto Sans Tamil", "Noto Sans Telugu", serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  .print-sheet h1 {
+    font-size: 18pt;
+    margin: 0 0 4pt;
+  }
+
+  .print-sheet h2 {
+    font-size: 12pt;
+    margin: 14pt 0 5pt;
+    border-bottom: 0.5pt solid #c9a227;
+    padding-bottom: 3pt;
+  }
+
+  .print-sheet p {
+    margin: 0 0 7pt;
+    white-space: pre-wrap;
+  }
+
+  .print-sheet ul {
+    margin: 0 0 8pt 16pt;
+    padding: 0;
+  }
+
+  .print-sheet li {
+    margin-bottom: 4pt;
+  }
+
+  .print-kicker {
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7a5c12;
+  }
+
+  .print-subject {
+    font-weight: bold;
+    margin-bottom: 10pt !important;
+  }
+
+  .print-disclaimer {
+    margin-top: 16pt;
+    padding-top: 8pt;
+    border-top: 0.5pt solid #999;
+    font-size: 8pt;
+    color: #444;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

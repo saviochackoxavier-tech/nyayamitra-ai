@@ -1,0 +1,50 @@
+{
+  "id": "/",
+  "name": "NyayaMitra AI — Consumer Grievance & Legal Redressal",
+  "short_name": "NyayaMitra",
+  "description": "Voice-first consumer grievance redressal for India: statutory mapping under the Consumer Protection Act, 2019, SHA-256 sealed evidence and court-ready notice drafts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#05070f",
+  "theme_color": "#0f172a",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["legal", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Speak a grievance",
+      "short_name": "Speak",
+      "description": "Open the voice intake and describe what happened",
+      "url": "/#workspace"
+    },
+    {
+      "name": "Draft a notice",
+      "short_name": "Notice",
+      "description": "Go straight to the statutory notice draft",
+      "url": "/#notice"
+    }
+  ]
+}

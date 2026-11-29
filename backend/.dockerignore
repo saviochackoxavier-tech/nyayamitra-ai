@@ -1,0 +1,10 @@
+__pycache__
+*.py[cod]
+*.sqlite3
+.venv
+venv
+.pytest_cache
+.env
+.env.*
+Dockerfile
+.dockerignore
