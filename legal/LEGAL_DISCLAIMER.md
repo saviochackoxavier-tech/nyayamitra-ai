@@ -31,7 +31,7 @@ review, edit, sign and send in your own name as a consumer.
    (`src/lib/statutes.ts`, `backend/engine/statutes.py`).
 3. Drafts a first-person legal notice, an NCH complaint draft and a SHA-256 evidence
    manifest from facts **you** supply.
-4. Suggests an administrative route (NCH on 1915, e-Daakhil, cybercrime.gov.in on 1930)
+4. Suggests an administrative route (NCH on 1915, e-Jagriti, cybercrime.gov.in on 1930)
    based on the category you selected or the words you used.
 
 It does not analyse the merits of your case, predict any outcome, or guarantee that any

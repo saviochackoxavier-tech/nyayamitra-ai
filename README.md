@@ -97,7 +97,7 @@ bun run dev        # http://127.0.0.1:3000
 
 ---
 
-## 🏗️ System architecture
+## 🏗 System architecture
 
 ```text
 +-------------------------------------------------------------------+
@@ -116,7 +116,7 @@ bun run dev        # http://127.0.0.1:3000
      +-------------------+ +------------------+ +---------------------+
      | 3a. DRAFT         | | 3b. SEAL         | | 3c. TRACK           |
      | notice + NCH text | | SHA-256 manifest | | 15-day notice window|
-     | CPA / IT / DPDP   | | per file + index | | milestones, e-Daakhil|
+     | CPA / IT / DPDP   | | per file + index | | milestones, e-Jagriti|
      +---------+---------+ +--------+---------+ +----------+----------+
                |                    |                      |
                v                    v                      v
@@ -153,7 +153,7 @@ bun run dev        # http://127.0.0.1:3000
 
 ---
 
-## 🎙️ The voice-to-notice workflow
+## 🎙 The voice-to-notice workflow
 
 1. **Consent, then capture.** Three DPDP purposes, none pre-ticked. The microphone never opens without the transcription purpose.
 2. **Speak or tap.** Choose a language, press the orb, or start from a quick chip. The transcript is editable text — never audio.
@@ -173,7 +173,7 @@ bun run dev        # http://127.0.0.1:3000
 | **A4 notice + NCH draft** | Parties, facts, grounds, relief, limitation, forum, evidence index, declaration and non-advocate disclaimer |
 | **SHA-256 evidence vault** | Per-file digest plus a manifest digest, computed with Web Crypto; files never leave the tab |
 | **Section VII integrity block** | The digest appears in the notice preview and the PDF; the vault states when Section VII has picked it up |
-| **15-day notice tracker** | Days remaining, progress bar, dispatch record, milestone checklist and e-Daakhil link |
+| **15-day notice tracker** | Days remaining, progress bar, dispatch record, milestone checklist and e-Jagriti link |
 | **WhatsApp dispatch** | Normalises the seller's number and opens WhatsApp with a URI-encoded summary; the user presses send |
 | **PDF without dependencies** | A small in-house writer for Latin text; Indic text falls back to the browser's print-to-PDF so no glyph is lost |
 | **Keyless operation** | No model provider, no payment provider, no database; drafting is local and deterministic |
@@ -188,7 +188,7 @@ bun run dev        # http://127.0.0.1:3000
 
 **The situation.** Rajesh, 58, buys a laptop worth **₹54,999** from an online marketplace. The courier hands over a sealed carton; inside are bricks and packing foam. The seller's support page demands an unboxing video he never recorded, and the marketplace closes the ticket as “delivered”.
 
-**Why the normal path fails.** He has a real claim under the Consumer Protection Act, 2019, but the notice has to identify the parties, the cause of action, the deficiency, the relief and the limitation date. Drafting help costs more than the fight is worth; the e-Daakhil form assumes he knows which Commission has jurisdiction.
+**Why the normal path fails.** He has a real claim under the Consumer Protection Act, 2019, but the notice has to identify the parties, the cause of action, the deficiency, the relief and the limitation date. Drafting help costs more than the fight is worth; the e-Jagriti form assumes he knows which Commission has jurisdiction.
 
 **What NyayaMitra does.**
 - He taps **“Fake e-commerce delivery / Empty box”**, then edits the sample to his own facts in Malayalam.
@@ -208,7 +208,7 @@ bun run dev        # http://127.0.0.1:3000
 - She taps **“Unauthorized bank deduction / UPI scam”** and speaks the sequence in Malayalam.
 - The classifier selects the impersonation rule: **IT Act ss. 66C and 66D**, **BNS ss. 318 and 319**, **CPA s. 2(47)** (unfair trade practice), **s. 35**, **s. 39**, **s. 69**, and **DPDP s. 13** for the data-grievance route.
 - She hashes the SMS screenshot and the bank statement page. The manifest digest enters Section VII.
-- The notice names the bank's grievance officer as the recipient, demands reversal and preservation of transaction logs, and the app surfaces the 1930 / cybercrime.gov.in channel alongside e-Daakhil.
+- The notice names the bank's grievance officer as the recipient, demands reversal and preservation of transaction logs, and the app surfaces the 1930 / cybercrime.gov.in channel alongside e-Jagriti.
 
 **What she has at the end.** A written, time-stamped account with the fraud provisions cited, an evidence manifest, and a clear sequence: report to 1930, escalate to the bank, then file if the debit is not reversed. The app does not promise a chargeback.
 
@@ -222,7 +222,7 @@ The UI is a single obsidian workspace (`#0F172A`) with saffron accents (`#F59E0B
 |---|---|---|
 | 1 | [`01-voice-orb.png`](docs/screenshots/01-voice-orb.png) | Keyless banner, quick chips, voice orb, language row and editable transcript |
 | 2 | [`02-evidence-vault.png`](docs/screenshots/02-evidence-vault.png) | A hashed invoice, its 64-hex digest, the manifest digest and “Section VII cites this digest” |
-| 3 | [`03-notice-timeline.png`](docs/screenshots/03-notice-timeline.png) | The 15-day window: days remaining, progress, dispatch milestone and e-Daakhil link |
+| 3 | [`03-notice-timeline.png`](docs/screenshots/03-notice-timeline.png) | The 15-day window: days remaining, progress, dispatch milestone and e-Jagriti link |
 
 ### 1 · Voice orb and quick chips
 
@@ -238,9 +238,9 @@ The keyless banner is visible at the top: no API keys, local drafting. Three qui
 
 ### 3 · 15-day notice window and filing checklist
 
-<img src="docs/screenshots/03-notice-timeline.png" alt="15-day notice countdown showing 15 days remaining, a progress bar, notice-prepared and dispatch milestones, and an e-Daakhil filing link" width="860" />
+<img src="docs/screenshots/03-notice-timeline.png" alt="15-day notice countdown showing 15 days remaining, a progress bar, notice-prepared and dispatch milestones, and an e-Jagriti filing link" width="860" />
 
-The clock, the dispatch record and the e-Daakhil route in one card, with the statutory caveat printed underneath.
+The clock, the dispatch record and the e-Jagriti route in one card, with the statutory caveat printed underneath.
 
 ---
 
@@ -263,11 +263,11 @@ Dropping a file triggers, in order:
 The tracker computes a due date from the notice issue date (or from the dispatch date once you record it), using local-midnight arithmetic to avoid timezone drift. It shows:
 
 - days remaining and a progress bar (`aria-valuenow` exposed);
-- **Notice prepared → Notice sent → Response window → File on e-Daakhil**;
+- **Notice prepared → Notice sent → Response window → File on e-Jagriti**;
 - a persisted dispatch date, tied to the notice reference and removed by “Erase my data”;
-- a direct link to <https://edaakhil.nic.in>.
+- a direct link to <https://e-jagriti.gov.in>.
 
-**Legal accuracy note.** The Consumer Protection Act, 2019 does **not** prescribe a mandatory 15-day pre-litigation notice. The 15 days is the response window the notice itself sets — a sensible drafting choice, not a statutory bar. e-Daakhil filing is available at any time within the two-year limitation under s. 69. The interface states this rather than inventing a mandate.
+**Legal accuracy note.** The Consumer Protection Act, 2019 does **not** prescribe a mandatory 15-day pre-litigation notice. The 15 days is the response window the notice itself sets — a sensible drafting choice, not a statutory bar. e-Jagriti filing is available at any time within the two-year limitation under s. 69. The official filing portal is e-Jagriti, which replaced e-Daakhil on 1 January 2025. The interface states this rather than inventing a mandate.
 
 ---
 
@@ -285,7 +285,7 @@ https://api.whatsapp.com/send?phone=919876543210&text=<encodeURIComponent(summar
 
 ---
 
-## ⚖️ Legal and compliance framework
+## ⚖ Legal and compliance framework
 
 | Instrument | How the product respects it |
 |---|---|
@@ -302,7 +302,7 @@ Every generated notice carries the non-advocate declaration and a statute snapsh
 
 ---
 
-## 🛡️ Security and privacy
+## 🛡 Security and privacy
 
 - **Zero-retention audio:** no `MediaRecorder`, no blob, no upload route, no audio in logs. Some browsers use their vendor's speech service; the consent modal says so.
 - **No third-party requests from the app shell:** system fonts, no CDN, no analytics, no error tracker. The E2E suite asserts this.
@@ -350,7 +350,7 @@ Threat model and residual risks: [docs/SECURITY.md](docs/SECURITY.md).
 
 ---
 
-## ⚙️ Configuration
+## ⚙ Configuration
 
 | Variable | Required? | Default | Purpose |
 |---|---|---|---|
@@ -379,7 +379,7 @@ The Dockerfiles and Compose file are statically validated; the images were **not
 
 ---
 
-## ⚠️ Limitations
+## ⚠ Limitations
 
 - Live microphone capture needs a browser with the Web Speech API and a network its speech service can reach; the typed path is always available.
 - Indic-script PDFs use the browser print path, because the built-in Latin writer cannot embed glyphs without a font dependency.

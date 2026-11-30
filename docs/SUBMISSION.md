@@ -2,7 +2,7 @@
 
 **Deadline:** 30 November 2026, 11:59 PM IST
 **Programme:** Scaler Build for Bharat, Round 2
-**Status:** code, tests and packaging assets complete — repository and video are the remaining actions
+**Status:** code, tests, packaging and repository are complete — the demo video and dashboard submission are the remaining actions
 
 This file is the single checklist for the last day. It contains **no secrets** and can be
 committed to the public repository.
@@ -34,62 +34,28 @@ takes time to correct.
 - **Name:** `nyayamitra-ai`
 - **Description:** `Voice-first consumer grievance and legal redressal PWA for India — Consumer Protection Act 2019, DPDP consent, SHA-256 evidence, keyless Docker.`
 - **Visibility:** **Public**
-- **Topics:** `consumer-protection`, `legaltech`, `india`, `dpdp`, `pwa`, `nextjs`, `django`, `tailwindcss`, `web-crypto`, `docker`
-- Do **not** initialise with a README, `.gitignore` or licence on GitHub — they already exist here.
+- **Topics:** not set on the live repository (optional: `consumer-protection`, `legaltech`, `india`, `dpdp`, `pwa`, `nextjs`, `django`, `tailwindcss`, `web-crypto`, `docker`)
+- **Licence:** none included; the repository is public without an explicit licence grant.
+- Initialised as an empty repository — no README, `.gitignore` or licence — so the local root commit pushed cleanly.
 
-### 2.2 First commit and push (exact sequence)
+### 2.2 Push (complete)
 
-The repository **does not exist yet** (checked 29 November 2026), so create it as part of the
-push. The GitHub CLI is installed on this machine; the web fallback is below.
+The public repository was created empty on 29 November 2026 and the release was pushed the same
+day. `gh` could not be used because the CLI token was invalid; the repository was created
+through the GitHub integration and the push used the stored Git Credential Manager credential
+with `GH_TOKEN` unset.
 
-Run from the project root (`package.json` and `docker-compose.yml` must be present).
+| Item | Value |
+| --- | --- |
+| Repository | `https://github.com/saviochackoxavier-tech/nyayamitra-ai` |
+| Default branch | `main` |
+| Release commit | `c6e5032` — 72 files, 10,969 insertions |
+| Screenshot commit | `fa03193` — README embed and `docs/screenshots/` |
+| Push command | `env -u GH_TOKEN GIT_TERMINAL_PROMPT=0 GCM_INTERACTIVE=never git push origin main` |
 
-```bash
-# 0. Preflight: correct directory, GitHub session
-pwd
-ls package.json docker-compose.yml
-gh auth status
-
-# 1. Initialise, identify, stage, commit
-git init -b main
-git config user.name "saviochackoxavier-tech"
-git config user.email "232414223+saviochackoxavier-tech@users.noreply.github.com"
-
-git add -A
-git status --short            # confirm no .env, node_modules, .next, .freebuff, .venv
-
-git commit -m "$(cat <<'EOF'
-feat: NyayaMitra AI production release for Scaler Build for Bharat Round 2
-
-Voice-first CPA 2019 redressal PWA with keyless local mode, on-device
-SHA-256 evidence sealing, DPDP consent and erasure, WhatsApp dispatch,
-quick-start templates and a 15-day notice-window tracker.
-
-Generated with Codebuff 🤖
-Co-Authored-By: Codebuff <noreply@codebuff.com>
-EOF
-)"
-
-# 2. Create the PUBLIC repository and push in one step
-gh repo create nyayamitra-ai --public --source=. --remote=origin --push
-
-# 3. Verify
-git remote -v
-git log --oneline -1
-gh repo view nyayamitra-ai --web
-```
-
-**Web fallback** (if `gh` is unavailable): create an **empty public** repository at
-<https://github.com/new> named `nyayamitra-ai` — no README, no `.gitignore`, no licence — then:
-
-```bash
-git remote add origin https://github.com/saviochackoxavier-tech/nyayamitra-ai.git
-git branch -M main
-git push -u origin main
-```
-
-If the push is rejected because the remote already has commits, run
-`git pull --rebase origin main` and push again. Never force-push on the first submission.
+Verification: `git ls-remote origin refs/heads/main` returns the pushed head, the repository
+page loads signed out, and `README.md`, the three screenshots and the deck PDF all return
+HTTP 200 from `raw.githubusercontent.com`.
 
 ### 2.3 What must NOT be pushed
 
@@ -114,6 +80,8 @@ cd nyayamitra-ai
 docker compose up --build     # must boot with no .env and no keys
 ```
 
+This clone-and-boot check has **not** been run: the authoring machine has no Docker daemon.
+
 ---
 
 ## 3. Asset inventory
@@ -122,7 +90,7 @@ docker compose up --build     # must boot with no .env and no keys
 | --- | --- | --- |
 | Repository landing page | `README.md` | ready |
 | Pitch deck text (8 slides) | `docs/PITCH_DECK.md` | ready |
-| Pitch deck PDF (8 pages, 16:9) | `docs/NyayaMitra-Pitch-Deck.pdf` | generated, < 10 MB |
+| Pitch deck PDF (8 pages, 16:9) | `docs/NyayaMitra-Pitch-Deck.pdf` | generated, 8 pages, 19,346 bytes |
 | Demo script (2:52) | `docs/VIDEO_SCRIPT.md` | ready |
 | Submission runbook | `docs/SUBMISSION.md` | this file |
 | DPDP consent notice | `legal/DPDP_CONSENT.md` | ready |
@@ -166,12 +134,12 @@ bun run typecheck          # expect: no output, exit 0
 bun run test:statutes      # expect: 31 provisions identical
 bun run test:pdf           # expect: PDF smoke OK, 3 pages
 bun run build              # expect: success, / static
-bun run test:e2e           # expect: 18 passed
+bun run test:e2e           # expect: 27 passed (9 tests × 3 viewports)
 cd backend && python manage.py test engine -v 2   # expect: 23 tests OK
 ```
 
-Current results on the authoring machine: typecheck 0 errors, build success (`/` 79 kB route,
-182 kB first load), statute parity 31/31, PDF smoke 3 pages, Playwright **18/18**, Django **23/23**.
+Current results on the authoring machine: typecheck 0 errors, build success (`/` 82.6 kB route,
+186 kB first load), statute parity 31/31, PDF smoke 3 pages, Playwright **27/27**, Django **23/23**.
 Docker images were **not executed** there (no Docker daemon); the Dockerfiles and compose were
 statically validated. Run `docker compose up --build` on a Docker host before the demo and record
 the banner.

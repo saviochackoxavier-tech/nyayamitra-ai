@@ -133,7 +133,7 @@ export function generateNotice(input: NoticeInput): GeneratedNotice {
       heading: "VI. Forum and filing route",
       paragraphs: [
         `Having regard to the amount claimed, the appropriate forum is the ${fora.commission} (${fora.section}). ${fora.note}`,
-        `Administrative escalation is available through the ${REDRESS_CHANNELS.nch.label} (1915) and filing through e-Daakhil.`,
+        `Administrative escalation is available through the ${REDRESS_CHANNELS.nch.label} (1915) and filing through e-Jagriti.`,
       ],
     },
     {

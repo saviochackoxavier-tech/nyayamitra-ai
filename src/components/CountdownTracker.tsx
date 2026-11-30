@@ -138,7 +138,7 @@ export function CountdownTracker({ notice, onToast }: Props) {
           </h2>
           <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-ash-dim">
             Track the response window printed in your notice, then file on
-            e-Daakhil within the two-year limitation under s. 69.
+            e-Jagriti within the two-year limitation under s. 69.
           </p>
         </div>
         <span className="chip">{notice.reference}</span>
@@ -256,7 +256,7 @@ export function CountdownTracker({ notice, onToast }: Props) {
             <div className="min-w-0">
               <p className="text-sm text-ash">
                 <span className="sr-only">{stateLabel(filingState)}</span>
-                File on e-Daakhil
+                File on e-Jagriti
               </p>
               <p className="mt-0.5 text-xs leading-relaxed text-ash-dim">
                 {expired
@@ -264,12 +264,12 @@ export function CountdownTracker({ notice, onToast }: Props) {
                   : "Available at any time; waiting for a response is a practical step, not a statutory bar."}
               </p>
               <a
-                href="https://edaakhil.nic.in"
+                href="https://e-jagriti.gov.in"
                 target="_blank"
                 rel="noreferrer noopener"
                 className="btn-ghost mt-1.5 min-h-[44px] text-xs"
               >
-                Open e-Daakhil
+                Open e-Jagriti
               </a>
             </div>
           </li>
@@ -279,7 +279,7 @@ export function CountdownTracker({ notice, onToast }: Props) {
       <p className="mt-4 border-t border-white/5 pt-3 text-[11px] leading-relaxed text-ash-dim">
         Legal note: the Consumer Protection Act, 2019 does not itself prescribe a
         mandatory 15-day pre-litigation notice. This clock tracks the 15-day
-        response window set in your notice. You may file on e-Daakhil at any time
+        response window set in your notice. You may file on e-Jagriti at any time
         within the two-year limitation under s. 69. The dispatch date is stored on
         this device and is removed by &ldquo;Erase my data&rdquo;.
       </p>

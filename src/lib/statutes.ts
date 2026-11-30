@@ -298,10 +298,10 @@ export const REDRESS_CHANNELS = {
     phone: "1915",
   },
   edaakhil: {
-    label: "e-Daakhil",
+    label: "e-Jagriti (formerly e-Daakhil)",
     detail:
-      "Official portal for filing consumer complaints before the District, State and National Commissions.",
-    url: "https://edaakhil.nic.in",
+      "Official portal for filing consumer complaints before the District, State and National Commissions. It replaced e-Daakhil on 1 January 2025.",
+    url: "https://e-jagriti.gov.in",
   },
   cyberCrime: {
     label: "National Cyber Crime Reporting Portal",
@@ -389,7 +389,7 @@ const RULES: RuleSet[] = [
     nextSteps: [
       "Download the order confirmation, payment proof and every chat or email with the seller.",
       "Send this notice to the seller and, separately, to the marketplace grievance officer.",
-      "If unresolved after 15 days, file on e-Daakhil or the NCH.",
+      "If unresolved after 15 days, file on e-Jagriti or the NCH.",
     ],
   },
   {

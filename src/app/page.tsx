@@ -310,7 +310,7 @@ export default function HomePage() {
               <div className="mt-6 flex flex-wrap gap-1.5">
                 <span className="chip chip-live">Zero-retention audio</span>
                 <span className="chip">1915 · NCH</span>
-                <span className="chip">e-Daakhil</span>
+                <span className="chip">e-Jagriti</span>
                 <span className="chip">Works offline</span>
               </div>
 
