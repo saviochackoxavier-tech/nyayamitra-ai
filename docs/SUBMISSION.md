@@ -131,6 +131,7 @@ docker compose up --build     # must boot with no .env and no keys
 | Inspector evaluation | `docs/INSPECTOR_REPORT.md` | ready |
 | Docker orchestration | `Dockerfile`, `backend/Dockerfile`, `docker-compose.yml` | ready, statically validated |
 | Environment template | `.env.example` | ready, keyless defaults |
+| UI screenshots | `docs/screenshots/01-voice-orb.png`, `02-evidence-vault.png`, `03-notice-timeline.png` | captured, embedded in README |
 | Video file (MP4) | outside the repo | record on 30 Nov |
 
 Regenerate the deck after any text change:

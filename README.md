@@ -216,68 +216,31 @@ bun run dev        # http://127.0.0.1:3000
 
 ## 📸 Interface tour
 
-The UI is a single obsidian workspace (`#0F172A`) with saffron accents (`#F59E0B`), verified at **375 / 768 / 1440 px**. The three capture slots below are placeholders for the submission screenshots; the wireframes describe the exact layout until they are captured.
+The UI is a single obsidian workspace (`#0F172A`) with saffron accents (`#F59E0B`). The three screenshots below were captured from the production build at **1440 px**; the layout is verified at **375 / 768 / 1440 px**.
 
-| # | Capture path | What the judge should see |
+| # | Screenshot | What it shows |
 |---|---|---|
-| 1 | `docs/screenshots/01-voice-orb.png` | Quick chips above the orb, language row, editable transcript, keyless banner |
-| 2 | `docs/screenshots/02-evidence-vault.png` | A dropped invoice, its 64-hex digest, the manifest digest and “Section VII cites this digest” |
-| 3 | `docs/screenshots/03-notice-timeline.png` | The notice preview with statutory grounds, Section VII, the countdown and e-Daakhil link |
-
-<!-- Uncomment after capturing, and commit the PNGs:
-![Voice orb and quick chips](docs/screenshots/01-voice-orb.png)
-![Evidence vault](docs/screenshots/02-evidence-vault.png)
-![Notice and countdown](docs/screenshots/03-notice-timeline.png)
--->
+| 1 | [`01-voice-orb.png`](docs/screenshots/01-voice-orb.png) | Keyless banner, quick chips, voice orb, language row and editable transcript |
+| 2 | [`02-evidence-vault.png`](docs/screenshots/02-evidence-vault.png) | A hashed invoice, its 64-hex digest, the manifest digest and “Section VII cites this digest” |
+| 3 | [`03-notice-timeline.png`](docs/screenshots/03-notice-timeline.png) | The 15-day window: days remaining, progress, dispatch milestone and e-Daakhil link |
 
 ### 1 · Voice orb and quick chips
 
-```text
-+------------------------------------------------------------------+
-|  NYAYAMITRA AI                                  Local mode  [?]  |
-+------------------------------------------------------------------+
-|  Quick start                                                     |
-|  +---------------------+ +---------------------+ +--------------+ |
-|  | Fake e-commerce     | | Unauthorized bank   | | Defective    | |
-|  | delivery / Empty box| | deduction / UPI scam| | product      | |
-|  +---------------------+ +---------------------+ +--------------+ |
-|                                                                  |
-|                          .-~~~~~-.                               |
-|                       .-~   MIC   ~-.      saffron orb, 3 rings  |
-|                       `-~         ~-'                            |
-|                                                                  |
-|  Transcript   "I paid Rs 12,499 ... "                  118/8000  |
-|  [ Map my grievance  -> ]                                        |
-+------------------------------------------------------------------+
-```
+<img src="docs/screenshots/01-voice-orb.png" alt="NyayaMitra workspace: keyless local-mode banner, three quick-start chips, saffron voice orb, five language buttons and the transcript field" width="860" />
 
-### 2 · Evidence vault and Section VII
+The keyless banner is visible at the top: no API keys, local drafting. Three quick chips sit above the orb, and the transcript is plain editable text.
 
-```text
-+-------------------------------+  +-------------------------------+
-|  EVIDENCE VAULT               |  |  SECTION VII · EVIDENCE       |
-|  +-------------------------+  |  |  Manifest SHA-256             |
-|  |  drop invoice-1187.pdf  |  |  |  9f2c41e7...c8a1              |
-|  +-------------------------+  |  |  1 item · hashed on device    |
-|  invoice-1187.pdf   18.4 KB   |  |  no upload endpoint           |
-|  SHA-256  4b7d...e902   [copy]|  +-------------------------------+
-|  [ Verify integrity ]         |
-+-------------------------------+
-```
+### 2 · Evidence vault and SHA-256 manifest
 
-### 3 · Notice and 15-day tracker
+<img src="docs/screenshots/02-evidence-vault.png" alt="Evidence vault showing invoice-1187.pdf, its SHA-256 digest, the manifest digest and a status line confirming Section VII cites it" width="860" />
 
-```text
-+------------------------------------------------------------------+
-|  STATUTORY NOTICE            NM/2026/7K2Q9     1,284 words        |
-|  Consumer Protection Act, 2019 · Deficiency in service           |
-|  [ Download PDF ] [ Print ] [ Copy ] [ WhatsApp ]                |
-+------------------------------------------------------------------+
-|  15-DAY NOTICE WINDOW                          Days remaining 15 |
-|  [##########--------------------------]  closes 14 Dec 2026      |
-|  (check) Notice prepared   (dot) Notice sent   ( ) File e-Daakhil |
-+------------------------------------------------------------------+
-```
+`invoice-1187.pdf` is hashed on drop. The per-file digest is distinct from the manifest digest, and the status line confirms the notice has picked it up.
+
+### 3 · 15-day notice window and filing checklist
+
+<img src="docs/screenshots/03-notice-timeline.png" alt="15-day notice countdown showing 15 days remaining, a progress bar, notice-prepared and dispatch milestones, and an e-Daakhil filing link" width="860" />
+
+The clock, the dispatch record and the e-Daakhil route in one card, with the statutory caveat printed underneath.
 
 ---
 
